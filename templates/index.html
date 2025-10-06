@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loan Eligibility Prediction</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Loan Eligibility Prediction</h2>
+        <form action="/predict" method="post">
+            <label>Gender:</label>
+            <select name="gender">
+                <option>Male</option>
+                <option>Female</option>
+            </select><br>
+
+            <label>Married:</label>
+            <select name="married">
+                <option>Yes</option>
+                <option>No</option>
+            </select><br>
+
+            <label>Applicant Income:</label>
+            <input type="number" name="income" required><br>
+
+            <label>Loan Amount:</label>
+            <input type="number" name="loan" required><br>
+
+            <label>Credit History (1=Good, 0=Bad):</label>
+            <input type="number" name="credit" min="0" max="1" required><br>
+
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if prediction_text %}
+            <h3>{{ prediction_text }}</h3>
+        {% endif %}
+    </div>
+</body>
+</html>
